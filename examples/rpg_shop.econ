@@ -1,0 +1,22 @@
+# Ekonomi toko RPG / Tycoon
+resource gold = 100 min 0
+resource shop_level = 1 min 1 max 10
+
+param base_income = 35
+param upkeep = 25
+
+faucet daily_sales: +(base_income + shop_level * 15 + rand(0, 20)) gold every 1 day
+sink daily_rent: -(upkeep + shop_level * 10) gold every 1 day
+
+rule upgrade_shop when gold >= shop_level * 150 and shop_level < 10:
+    gold -= shop_level * 150
+    shop_level += 1
+
+rule random_repair when chance(0.15):
+    gold -= 40
+
+simulate 60 days runs 500 seed 42
+
+assert gold.bankrupt_rate <= 0.05
+assert gold.p95 <= 10000
+assert shop_level.avg >= 3

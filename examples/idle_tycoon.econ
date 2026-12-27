@@ -1,0 +1,21 @@
+# A shop that reinvests profits without spending its last coins.
+resource gold = 150 min 0
+resource shop_level = 1 min 1 max 12
+
+param base_income = 30
+param maintenance = 8
+
+faucet daily_sales: +(base_income + shop_level * 12 + rand(0, 5)) gold every 1 day
+sink daily_upkeep: -(maintenance + shop_level * 3) gold every 1 day
+
+# Save a 50-gold reserve after each upgrade.
+rule upgrade when gold >= shop_level * 100 + 50 and shop_level < 12:
+    gold -= shop_level * 100
+    shop_level += 1
+
+simulate 60 days runs 500 seed 21
+
+assert gold.bankrupt_rate == 0
+assert gold.p95 <= 600
+assert shop_level.avg >= 9
+assert shop_level.max <= 12

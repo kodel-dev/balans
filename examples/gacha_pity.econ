@@ -1,0 +1,36 @@
+# Fictional game currency only; no purchases or cash-out.
+# Each funded pull either grants a rare item or advances the pity counter.
+resource gems = 30 min 0
+resource pity = 0 min 0 max 10
+resource pulls = 0 min 0
+resource rare_items = 0 min 0
+resource pulled_today = 0 min 0 max 1
+
+param pull_cost = 10
+param rare_chance = 0.08
+param pity_limit = 10
+
+faucet daily_gems: +10 gems every 1 day
+
+rule reset_daily:
+    pulled_today = 0
+
+rule pull when gems >= pull_cost:
+    gems -= pull_cost
+    pulls += 1
+    pity += 1
+    pulled_today = 1
+
+# At the pity limit, guarantee the rare item; otherwise roll the chance.
+# The flag prevents rewards on days when the player does not pull.
+rule reward when pulled_today == 1 and (pity >= pity_limit or chance(rare_chance)):
+    rare_items += 1
+    pity = 0
+
+simulate 90 days runs 500 seed 17
+
+assert gems.bankrupt_rate == 0
+assert pulls.min == 90
+assert rare_items.min >= 9
+assert rare_items.avg >= 11
+assert pity.max < 10
