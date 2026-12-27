@@ -1,6 +1,6 @@
 {
-  "name": "balans-lang",
-  "version": "0.1.1",
+  "name": "@core-dev-group/balans",
+  "version": "0.1.2",
   "description": "Write game economies as readable rules, simulate them deterministically, and assert balance in CI.",
   "type": "module",
   "license": "MIT",

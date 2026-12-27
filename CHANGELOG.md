@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Package name scoped to `@core-dev-group/balans` for the first public npm release; CLI command remains `balans`.
+- Updated installation and ESM import documentation to use the organization scope.
+- No changes to the language, simulator, report schema or zero-runtime-dependency design.
+
 ## 0.1.1
 
 - npm release metadata and installation documentation, including the hosted Playground and GitHub logo.

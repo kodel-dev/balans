@@ -14,18 +14,18 @@ Balans is an MIT-licensed, zero-runtime-dependency domain-specific language. It 
 
 ## Quickstart
 
-Requires Node.js 20 or later. Use the npm package without a global install:
+Requires Node.js 20 or later. The npm package is scoped to Core Dev Group; use it without a global install after the registry release is available, or build from source below:
 
 ```sh
-npx balans-lang init economy.econ
-npx balans-lang check economy.econ
-npx balans-lang run economy.econ
+npm exec --package=@core-dev-group/balans -- balans init economy.econ
+npm exec --package=@core-dev-group/balans -- balans check economy.econ
+npm exec --package=@core-dev-group/balans -- balans run economy.econ
 ```
 
 Or add Balans as a development dependency:
 
 ```sh
-npm install -D balans-lang
+npm install -D @core-dev-group/balans
 npx balans run economy.econ
 ```
 
@@ -136,11 +136,11 @@ balans --version
 
 ## JavaScript / TypeScript API
 
-The same library powers the CLI. Install it with `npm install balans-lang`, then import its ESM API. For a built local checkout, import from `./dist/index.js` instead:
+The same library powers the CLI. Install it with `npm install @core-dev-group/balans`, then import its ESM API. For a built local checkout, import from `./dist/index.js` instead:
 
 ```js
 import { readFileSync } from "node:fs";
-import { check, run, formatDiagnostics, formatReportJson } from "balans-lang";
+import { check, run, formatDiagnostics, formatReportJson } from "@core-dev-group/balans";
 
 const source = readFileSync("examples/idle_tycoon.econ", "utf8");
 
@@ -159,8 +159,8 @@ if (validation.ok) {
 TypeScript declarations ship in `dist/`:
 
 ```ts
-import { run } from "balans-lang";
-import type { RunResult, SimulationReport } from "balans-lang";
+import { run } from "@core-dev-group/balans";
+import type { RunResult, SimulationReport } from "@core-dev-group/balans";
 
 const result: RunResult = run("resource gold = 10\nsimulate 1 tick");
 const report: SimulationReport | null = result.report;
