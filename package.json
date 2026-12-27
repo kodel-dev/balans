@@ -1,8 +1,7 @@
 {
   "name": "balans-lang",
-  "version": "0.1.0",
-  "private": true,
-  "description": "A deterministic game economy domain-specific language.",
+  "version": "0.1.1",
+  "description": "Write game economies as readable rules, simulate them deterministically, and assert balance in CI.",
   "type": "module",
   "license": "MIT",
   "main": "./dist/index.js",
@@ -25,7 +24,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "tsc -p tsconfig.build.json",
-    "postbuild": "node --input-type=module -e \"import { chmodSync } from 'node:fs'; chmodSync('dist/cli.js', 0o755)\""
+    "postbuild": "node --input-type=module -e \"import { chmodSync } from 'node:fs'; chmodSync('dist/cli.js', 0o755)\"",
+    "prebuild": "node --input-type=module -e \"import { rmSync } from 'node:fs'; rmSync('dist', { recursive: true, force: true })\"",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
@@ -37,5 +38,25 @@
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "author": "kodel-dev",
+  "homepage": "https://balans-lang.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kodel-dev/balans.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kodel-dev/balans/issues"
+  },
+  "keywords": [
+    "game-dev",
+    "game-economy",
+    "balancing",
+    "monte-carlo",
+    "dsl",
+    "simulation",
+    "cli",
+    "typescript",
+    "zero-dependency"
+  ]
 }

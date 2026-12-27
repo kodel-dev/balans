@@ -1,12 +1,12 @@
 <p align="center">
   <a href="https://balans-lang.vercel.app/">
-    <img src="playground/public/balans-logo.png" width="340" alt="Balans" />
+    <img src="https://raw.githubusercontent.com/kodel-dev/balans/main/playground/public/balans-logo.png" width="340" alt="Balans" />
   </a>
 </p>
 
 # Balans
 
-**[Try the live playground](https://balans-lang.vercel.app/)** · [Language specification](SPEC.md) · [v0.1.0 release](https://github.com/kodel-dev/balans/releases/tag/v0.1.0)
+**[Try the live playground](https://balans-lang.vercel.app/)** · [Language specification](SPEC.md) · [Releases](https://github.com/kodel-dev/balans/releases)
 
 Write game economies as readable rules, then simulate them with a fixed seed and test their balance.
 
@@ -14,7 +14,24 @@ Balans is an MIT-licensed, zero-runtime-dependency domain-specific language. It 
 
 ## Quickstart
 
-Requires Node.js 20 or later. The package is currently private and has not been published to npm. From a local checkout:
+Requires Node.js 20 or later. Use the npm package without a global install:
+
+```sh
+npx balans-lang init economy.econ
+npx balans-lang check economy.econ
+npx balans-lang run economy.econ
+```
+
+Or add Balans as a development dependency:
+
+```sh
+npm install -D balans-lang
+npx balans run economy.econ
+```
+
+### Build from source
+
+From a local checkout:
 
 ```sh
 npm ci
@@ -25,7 +42,7 @@ node dist/cli.js check economy.econ
 node dist/cli.js run economy.econ
 ```
 
-To use the `balans` command instead of `node dist/cli.js`, optionally run `npm link` from the project root. That creates a local executable link, not a published package.
+To use the `balans` command instead of `node dist/cli.js`, optionally run `npm link` from the project root. That creates a local executable link to your checkout.
 
 ```sh
 balans run economy.econ --json --pretty --timeline
@@ -119,11 +136,11 @@ balans --version
 
 ## JavaScript / TypeScript API
 
-The same library powers the CLI. From the built checkout:
+The same library powers the CLI. Install it with `npm install balans-lang`, then import its ESM API. For a built local checkout, import from `./dist/index.js` instead:
 
 ```js
 import { readFileSync } from "node:fs";
-import { check, run, formatDiagnostics, formatReportJson } from "./dist/index.js";
+import { check, run, formatDiagnostics, formatReportJson } from "balans-lang";
 
 const source = readFileSync("examples/idle_tycoon.econ", "utf8");
 
@@ -142,8 +159,8 @@ if (validation.ok) {
 TypeScript declarations ship in `dist/`:
 
 ```ts
-import { run } from "./dist/index.js";
-import type { RunResult, SimulationReport } from "./dist/index.js";
+import { run } from "balans-lang";
+import type { RunResult, SimulationReport } from "balans-lang";
 
 const result: RunResult = run("resource gold = 10\nsimulate 1 tick");
 const report: SimulationReport | null = result.report;

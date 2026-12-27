@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.1
+
+- npm release metadata and installation documentation, including the hosted Playground and GitHub logo.
+- Clean build and prepublish validation; executable CLI and ESM import verified from the package tarball.
+- Language, simulator, report schema 0.1.0 and runtime dependency count remain unchanged.
+
+## 0.1.0
 
 ### Language core
 - Indentation-based `.econ` grammar, resource bounds, immutable params, faucets, sinks, conditional rules, simulation statements and assertions.
@@ -24,5 +30,3 @@
 - Public passing Idle Tycoon and Gacha Pity examples alongside the intentional failing RPG Shop.
 - GitHub Actions workflow for Node 20 and 22; README and contributing guide.
 - MIT license; zero runtime dependencies.
-
-The package is not yet published.

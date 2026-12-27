@@ -363,7 +363,9 @@ describe("built CLI subprocess", () => {
     const manifest=JSON.parse(readFileSync(join(root,"package.json"),"utf8"));
     expect(manifest.bin.balans).toBe("./dist/cli.js");
     expect(manifest.engines.node).toBe(">=20");
-    expect(manifest.private).toBe(true);
+    expect(manifest.private).not.toBe(true);
+    expect(Object.keys(manifest.dependencies ?? {})).toHaveLength(0);
+    expect(manifest.scripts.prepublishOnly).toBe("npm run typecheck && npm test && npm run build");
     expect(subprocess(["--version"])).toEqual({code:0,stdout:`balans ${version}\n`,stderr:""});
   });
 
