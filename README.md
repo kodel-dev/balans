@@ -1,4 +1,12 @@
+<p align="center">
+  <a href="https://balans-navy.vercel.app/">
+    <img src="playground/public/balans-logo.png" width="340" alt="Balans" />
+  </a>
+</p>
+
 # Balans
+
+**[Try the live playground](https://balans-navy.vercel.app/)** · [Language specification](SPEC.md) · [v0.1.0 release](https://github.com/kodel-dev/balans/releases/tag/v0.1.0)
 
 Write game economies as readable rules, then simulate them with a fixed seed and test their balance.
 
@@ -143,7 +151,11 @@ const report: SimulationReport | null = result.report;
 
 Lower-level functions: `tokenize`, `parse`, `validate`, `simulate`, `createPrng` and `deriveRunSeed`. The browser playground uses this same core directly through a Web Worker.
 
-## Web Playground (Local)
+## Web Playground
+
+[Open Balans in your browser](https://balans-navy.vercel.app/). The live playground runs the same deterministic core in a browser Web Worker; no install or backend account is needed.
+
+### Run locally
 
 The zero-backend playground lives in the isolated `playground/` directory. Run from the repository root:
 
@@ -153,7 +165,7 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite (usually http://localhost:5173). The editor validates source as you type, runs simulations in a cancellable browser worker, and shows assertions, resource summaries, interactive timeline charts, share links and downloadable JSON. All three canonical examples are loaded directly from `examples/`. No backend, telemetry or hosted deployment is required.
+Open the local address printed by Vite (usually http://localhost:5173). The editor validates source as you type, runs simulations in a cancellable browser worker, and shows assertions, resource summaries, interactive timeline charts, share links and downloadable JSON. All three canonical examples are loaded directly from `examples/`. No backend or telemetry is required.
 
 To create a static build:
 
