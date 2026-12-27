@@ -1,0 +1,124 @@
+:root {
+  --sl-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sl-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sl-content-width: 50rem;
+  --sl-text-h1: 2.35rem;
+  --sl-color-accent-low: #1d3547;
+  --sl-color-accent: #80c8fc;
+  --sl-color-accent-high: #bbdef8;
+  --sl-color-white: #e6edf5;
+  --sl-color-gray-1: #dae4ef;
+  --sl-color-gray-2: #b9c6d4;
+  --sl-color-gray-3: #a6b5c6;
+  --sl-color-gray-4: #61748a;
+  --sl-color-gray-5: #35465a;
+  --sl-color-gray-6: #151c26;
+  --sl-color-black: #0e131a;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e2f0fc;
+  --sl-color-accent: #165d87;
+  --sl-color-accent-high: #0a4569;
+  --sl-color-white: #101a25;
+  --sl-color-gray-1: #1e2d3d;
+  --sl-color-gray-2: #304258;
+  --sl-color-gray-3: #465b73;
+  --sl-color-gray-4: #708398;
+  --sl-color-gray-5: #d2dce6;
+  --sl-color-gray-6: #eef3f8;
+  --sl-color-gray-7: #f7f9fb;
+  --sl-color-black: #fff;
+}
+.sl-markdown-content { line-height: 1.75; overflow-wrap: anywhere; }
+.sl-markdown-content h2 { letter-spacing: -.025em; }
+.sl-markdown-content h3 { letter-spacing: -.012em; }
+.sl-markdown-content pre { overflow-x: auto; overflow-wrap: normal; }
+.sl-markdown-content table { display: block; max-width: 100%; overflow-x: auto; }
+.example-action { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin-block: 1.25rem .65rem; }
+.example-action a { display:inline-flex; align-items:center; gap:.45rem; min-height:44px; text-decoration: none; font-weight: 650; }
+.example-action .run-example { background: #4adea0; color: #09251c; border:1px solid #27845c; padding: .52rem .8rem; border-radius:.35rem; }
+.example-action .run-example:hover { background:#83efba; }
+.example-action a:focus-visible { outline:2px solid var(--sl-color-accent); outline-offset:4px; }
+@media (max-width:50rem) {
+  :root { --sl-text-h1: 1.9rem; }
+  .sidebar-content a { min-height:44px; display:flex; align-items:center; }
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Shell commands use a macOS-style title bar; .econ code and JSON keep their own editor framing. */
+.sl-markdown-content .expressive-code .frame.is-terminal {
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px #0002;
+}
+.sl-markdown-content .expressive-code .frame.is-terminal .header {
+  min-height: 48px;
+  background: #26292f;
+  color: #d6d8de;
+  border-color: #484e5a;
+  padding: 8px 62px;
+  border-radius: 10px 10px 0 0;
+}
+.sl-markdown-content .expressive-code .frame.is-terminal .header::before {
+  left: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: 16px 0 0 #febc2e, 32px 0 0 #28c840;
+  opacity: 1;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.sl-markdown-content .expressive-code .frame.is-terminal .title {
+  font: 600 .78rem/1.5 system-ui,sans-serif;
+}
+.sl-markdown-content .expressive-code .frame.is-terminal .title:empty::before {
+  content: "Terminal · zsh";
+}
+.sl-markdown-content .expressive-code .frame.is-terminal > .copy {
+  inset-block-start: 2px;
+  inset-inline-end: 5px;
+  z-index: 2;
+}
+.sl-markdown-content .expressive-code .frame.is-terminal > .copy button {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  opacity: 1;
+  color: #d6d8de;
+  border-radius: 6px;
+}
+.sl-markdown-content .expressive-code .frame.is-terminal > .copy button::before {
+  border: 0;
+}
+.sl-markdown-content .expressive-code .frame.is-terminal > .copy button::after {
+  background-color: currentColor;
+  margin: 12px;
+  mask-size: contain;
+  -webkit-mask-size: contain;
+}
+.sl-markdown-content .expressive-code .frame.is-terminal > .copy button:hover {
+  background: #ffffff18;
+}
+.sl-markdown-content .expressive-code .frame.is-terminal > .copy button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+:root[data-theme='light'] .sl-markdown-content .expressive-code .frame.is-terminal > .copy button {
+  color: #343840;
+}
+:root[data-theme='light'] .sl-markdown-content .expressive-code .frame.is-terminal > .copy button:hover {
+  background: #00000010;
+}
+.sl-markdown-content .expressive-code .frame.is-terminal pre {
+  border-color: #484e5a;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+:root[data-theme='light'] .sl-markdown-content .expressive-code .frame.is-terminal .header {
+  background: #e6e7eb;
+  color: #24272e;
+  border-color: #c3c8d0;
+}
+:root[data-theme='light'] .sl-markdown-content .expressive-code .frame.is-terminal pre { border-color: #c3c8d0; }

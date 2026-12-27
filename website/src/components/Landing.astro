@@ -1,0 +1,180 @@
+---
+import model from '../../../examples/rpg_shop.econ?raw';
+import '../styles/landing.css';
+import LanguageMenu from './LanguageMenu.astro';
+interface Props { lang: 'en' | 'id' }
+const { lang } = Astro.props;
+const id = lang === 'id';
+const l = (en: string, indo: string) => id ? indo : en;
+const site = 'https://balans-lang.vercel.app';
+const root = id ? '/id/' : '/';
+const docs = (slug: string) => root + 'docs/' + slug + '/';
+const play = '/play/' + (id ? '?lang=id' : '');
+const runExample = play + '#code=' + Buffer.from(model, 'utf8').toString('base64url');
+const title = l('Balans | Game economy simulation language', 'Balans | Bahasa simulasi ekonomi game');
+const description = l('Model game economies in readable rules. Run deterministic Monte Carlo simulations and catch balance regressions before release.', 'Modelkan ekonomi game dengan aturan yang mudah dibaca. Jalankan simulasi Monte Carlo deterministik dan temukan masalah keseimbangan sebelum rilis.');
+const chapters = [
+  ['getting-started', l('Getting started','Mulai menggunakan'), l('Install, create, check and run a model.','Instal, buat, periksa, dan jalankan model.')],
+  ['language', l('Language guide','Panduan bahasa'), l('Resources, time units, flows and rules.','Resource, satuan waktu, aliran, dan aturan.')],
+  ['simulation', l('Simulation','Simulasi'), l('Monte Carlo, seeded runs and percentiles.','Monte Carlo, seed, dan persentil.')],
+  ['examples', l('Cookbook','Kumpulan contoh'), l('RPG Shop, Idle Tycoon and Gacha Pity.','RPG Shop, Idle Tycoon, dan Gacha Pity.')],
+  ['cli-and-api', l('CLI and API','CLI dan API'), l('Commands, JSON output and TypeScript.','Perintah, keluaran JSON, dan TypeScript.')],
+  ['spec', l('Formal specification','Spesifikasi formal'), l('Grammar, diagnostics and runtime contracts.','Tata bahasa, diagnostik, dan kontrak runtime.')],
+];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e131a" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={site + root} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" hreflang="en" href={site+'/'} />
+    <link rel="alternate" hreflang="id" href={site+'/id/'} />
+    <link rel="alternate" hreflang="x-default" href={site+'/'} />
+    <link rel="icon" type="image/png" href="/balans-mark.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Balans" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={site + root} />
+    <meta property="og:locale" content={id ? 'id_ID' : 'en_US'} />
+    <meta property="og:locale:alternate" content={id ? 'en_US' : 'id_ID'} />
+    <meta property="og:image" content={site + '/og-balans.png'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={l('Balans game economy simulation language', 'Balans bahasa simulasi ekonomi game')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={site + '/og-balans.png'} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Balans',
+      description, url: site + root, applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Web, Node.js', softwareVersion: '0.1.2',
+      codeRepository: 'https://github.com/kodel-dev/balans',
+      license: 'https://opensource.org/license/mit',
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }
+    })} />
+    <script is:inline define:vars={{ id }}>
+      if (location.hash.startsWith('#code=')) {
+        const query = new URLSearchParams(location.search);
+        if (id) query.set('lang','id');
+        const suffix = query.toString();
+        location.replace('/play/' + (suffix ? '?' + suffix : '') + location.hash);
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{l('Skip to content','Lewati ke konten')}</a>
+    <header class="site-header">
+      <div class="site-wrap nav-wrap">
+        <a class="logo-link" href={root} aria-label={l('Balans home','Beranda Balans')}><img src="/balans-logo.png" alt="Balans" width="720" height="172" /></a>
+        <nav aria-label={l('Main navigation','Navigasi utama')}>
+          <a href={docs('getting-started')}>{l('Docs','Docs')}</a>
+          <a href={docs('examples')}>{l('Examples','Contoh')}</a>
+          <a href="https://github.com/kodel-dev/balans" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="nav-play" href={play}>Playground <span aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="landing-language"><LanguageMenu lang={lang} englishHref="/" indonesianHref="/id/" /></div>
+      </div>
+    </header>
+    <main id="main" class="site-wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="release-line"><span class="status-dot"></span><a href="https://github.com/kodel-dev/balans/releases/tag/v0.1.2">v0.1.2</a> <span>{l('Open source · MIT','Open source · MIT')}</span></p>
+          <h1>{l('Balance your game','Seimbangkan ekonomi game')}<br class="wide-break" /> {l('before players do.','sebelum dirilis.')}</h1>
+          <p class="hero-lede">{l('Write game economies like readable rules. Simulate hundreds of possible outcomes with a fixed seed, and turn balancing targets into assertions that can fail CI.','Tulis ekonomi game dengan aturan yang mudah dibaca. Simulasikan ratusan kemungkinan hasil secara deterministik, lalu jadikan target keseimbangan sebagai assertion yang dapat menggagalkan CI.')}</p>
+          <div class="hero-actions">
+            <a class="primary-action" href={play}>{l('Try Playground','Coba Playground')} <span aria-hidden="true">↗</span></a>
+            <a class="secondary-action" href={docs('getting-started')}>{l('Read the docs','Baca dokumentasi')}</a>
+          </div>
+          <div class="install">
+            <span class="install-label">{l('RUN LOCALLY','JALANKAN LOKAL')} · Node.js 20+</span>
+            <div class="mac-terminal">
+              <div class="terminal-titlebar">
+                <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="terminal-title">Terminal · zsh</span>
+                <button type="button" id="copy-install" aria-label={l('Copy install commands','Salin perintah instalasi')}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>{l('Copy','Salin')}</span></button>
+              </div>
+              <div id="install-command" class="terminal-body"><code>npm install -D @core-dev-group/balans</code><code>npx balans init economy.econ</code><code>npx balans run economy.econ</code></div>
+            </div>
+            <span id="copy-status" role="status" class="copy-status" data-copied={l('Copied to clipboard.','Disalin ke clipboard.')} data-fallback={l('Command selected. Copy it manually.','Perintah dipilih. Salin secara manual.')}></span>
+          </div>
+        </div>
+        <div class="case-study" aria-label={l('RPG Shop seeded experiment','Eksperimen RPG Shop dengan seed tetap')}>
+          <div class="case-top"><span><i aria-hidden="true"></i> rpg_shop.econ</span><span>{l('60 days / 500 runs','60 hari / 500 run')}</span></div>
+          <pre class="hero-code" aria-label={l('Excerpt from the RPG Shop economy','Cuplikan model ekonomi RPG Shop')}><code><span class="comment">{l('# Economy model excerpt','# Cuplikan model ekonomi')}</span>
+<span class="key">resource</span> gold = <span class="number">100</span> <span class="key">min</span> <span class="number">0</span>
+<span class="key">param</span> base_income = <span class="number">35</span>
+<span class="key">param</span> upkeep = <span class="number">25</span>
+
+<span class="key">simulate</span> <span class="number">60</span> days <span class="key">runs</span> <span class="number">500</span> <span class="key">seed</span> <span class="number">42</span>
+<span class="key">assert</span> gold.bankrupt_rate &lt;= <span class="number">0.05</span></code></pre>
+          <div class="case-result">
+            <div class="case-result-title"><span class="failure">{l('FAIL','GAGAL')}</span><span>{l('One assertion failed','Satu assertion gagal')}</span></div>
+            <div class="score-line"><strong>{l('49.2','49,2')}<span>%</span></strong><div><span>{l('Bankruptcy rate','Tingkat kebangkrutan')}</span><small>Target ≤ 5%</small></div></div>
+            <div class="risk-track" role="img" aria-label={l('Actual bankruptcy rate 49.2 percent versus allowed 5 percent','Tingkat kebangkrutan aktual 49,2 persen dibandingkan batas 5 persen')}><div class="risk-actual"></div><div class="risk-target"></div></div>
+            <div class="risk-axis"><span>0%</span><span>{l('Actual','Aktual')}</span><span>100%</span></div>
+            <p>{l('246 of 500 runs reached zero gold at the end of a step. The average terminal balance alone would hide that risk.','246 dari 500 run menyentuh saldo gold nol pada akhir suatu langkah. Rata-rata saldo akhir saja akan menyembunyikan risiko itu.')}</p>
+            <a class="case-link" href={runExample}>{l('Run this exact example','Jalankan contoh ini')} <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="principles" aria-label={l('Language characteristics','Karakteristik bahasa')}>
+        <div><strong>01</strong><div><h2>{l('Readable by design','Mudah dibaca')}</h2><p>{l('Resources, faucets, sinks and rules in plain-text .econ files.','Resource, faucet, sink, dan rule dalam berkas teks .econ.')}</p></div></div>
+        <div><strong>02</strong><div><h2>{l('Repeatable experiments','Eksperimen yang dapat diulang')}</h2><p>{l('Seeded randomness, terminal percentiles, and bankruptcy risk.','Acak berbasis seed, persentil akhir, dan risiko kebangkrutan.')}</p></div></div>
+        <div><strong>03</strong><div><h2>{l('Built for CI','Siap untuk CI')}</h2><p>{l('Assertion exit codes, JSON reports, zero runtime dependencies.','Exit code assertion, laporan JSON, dan nol dependensi runtime.')}</p></div></div>
+      </section>
+      <section class="learn-section">
+        <div class="learn-intro"><p class="eyebrow">{l('LEARN THE LANGUAGE','PELAJARI BAHASANYA')}</p><h2>{l('From your first economy','Dari model pertama')}<br class="wide-break" /> {l('to a balance gate.','hingga pengujian balance.')}</h2><p>{l('The docs explain the language, simulation engine and CLI in a single reference. Every cookbook example opens straight into the browser workbench.','Dokumentasi menjelaskan bahasa, mesin simulasi, dan CLI dalam satu referensi. Setiap contoh dapat langsung dibuka di Playground.')}</p></div>
+        <div class="chapter-list">
+          {chapters.map(([slug, name, detail], i) => <a href={docs(slug!)}><span class="chapter-number">{String(i+1).padStart(2,'0')}</span><div><strong>{name}</strong><small>{detail}</small></div><span aria-hidden="true">→</span></a>)}
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="site-wrap footer-inner"><span>Balans · Core Dev Group · MIT</span><div><a href="https://www.npmjs.com/package/@core-dev-group/balans">npm</a><a href="https://github.com/kodel-dev/balans">{l('Source','Kode sumber')}</a><a href={docs('spec')}>Spec</a></div></div></footer>
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('#copy-install');
+      const source = document.querySelector<HTMLElement>('#install-command');
+      const status = document.querySelector<HTMLElement>('#copy-status');
+      button?.addEventListener('click', async () => {
+        if (!source || !status) return;
+        const commands = Array.from(source.querySelectorAll('code')).map(code => code.textContent ?? '').join('\n');
+        try {
+          await navigator.clipboard.writeText(commands);
+          status.textContent = status.dataset.copied ?? '';
+          return;
+        } catch {
+          const input = document.createElement('textarea');
+          input.value = commands;
+          input.setAttribute('readonly', '');
+          input.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;font-size:16px';
+          document.body.append(input);
+          let copied = false;
+          try {
+            input.select();
+            input.setSelectionRange(0, commands.length);
+            copied = document.execCommand('copy');
+          } finally {
+            input.remove();
+            button.focus({ preventScroll: true });
+          }
+          if (copied) {
+            status.textContent = status.dataset.copied ?? '';
+            return;
+          }
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          status.textContent = status.dataset.fallback ?? '';
+        }
+      });
+    </script>
+  </body>
+</html>

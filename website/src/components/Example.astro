@@ -1,0 +1,15 @@
+---
+import rpg_shop from '../../../examples/rpg_shop.econ?raw';
+import idle_tycoon from '../../../examples/idle_tycoon.econ?raw';
+import gacha_pity from '../../../examples/gacha_pity.econ?raw';
+import { Code } from '@astrojs/starlight/components';
+interface Props { file: 'rpg_shop' | 'idle_tycoon' | 'gacha_pity'; lang?: 'en' | 'id'; }
+const { file, lang = 'en' } = Astro.props;
+const source = { rpg_shop, idle_tycoon, gacha_pity }[file];
+const play = '/play/' + (lang === 'id' ? '?lang=id' : '') + '#code=' + Buffer.from(source, 'utf8').toString('base64url');
+---
+<div class="example-action">
+  <a class="run-example" href={play}>{lang === 'id' ? 'Jalankan di Playground' : 'Run in Playground'} <span aria-hidden="true">↗</span></a>
+  <a href={'https://github.com/kodel-dev/balans/blob/main/examples/' + file + '.econ'}>{lang === 'id' ? 'Lihat kode sumber' : 'View source'}</a>
+</div>
+<Code code={source} lang="text" title={file + '.econ'} />

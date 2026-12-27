@@ -1,0 +1,33 @@
+---
+title: Economy cookbook
+description: Run reproducible game economy examples including RPG shop bankruptcy, idle tycoon progression, and fictional gacha pity probability.
+---
+import Example from '../../../components/Example.astro';
+
+These examples are read directly from the repository. Their seeds and targets are part of each file. Try changing a tuning parameter or rule, then run again.
+
+## RPG Shop: detect bankruptcy
+
+**Intentional failure.** Simulate 60 days across 500 runs. Daily sales, rent, upgrades and random repair costs can exhaust gold, despite a healthy terminal average.
+
+The gold bankruptcy rate is 49.2%, against an assertion of at most 5%. The remaining assertions pass. In the Playground, inspect the gold timeline and tune revenue, upkeep or repair costs.
+
+<Example file="rpg_shop" />
+
+## Idle Tycoon: protect a reserve
+
+**Passing example.** Upgrades are permitted only when the shop can keep a reserve of 50 gold after paying. Across 500 seeded runs, the model has a 0% bankruptcy rate and mean shop level 10.
+
+<Example file="idle_tycoon" />
+
+## Gacha pity: test a fictional reward system
+
+**Passing example.** Uses fictional gems, a seeded chance and a pity counter. It models game rewards, not real-money purchases or cash-out. Over 90 days, each run funds 90 pulls and grants at least nine rare items. Average rare items: 12.438.
+
+<Example file="gacha_pity" />
+
+## Use an example as a balance test
+
+Keep the same seed when making a model change to reduce variation from unrelated random draws. Adjust one rule at a time and compare the resulting metrics. The current release does not have a built-in A/B diff command.
+
+[Open the Playground](/play/) to run your own model or return to the [language guide](/docs/language/).

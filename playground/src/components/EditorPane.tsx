@@ -2,6 +2,7 @@ import { forwardRef, useImperativeHandle, useLayoutEffect, useMemo, useRef, useS
 import type { KeyboardEvent } from "react";
 import type { Diagnostic } from "@balans/core";
 import { highlightLine } from "../syntaxHighlight.js";
+import { tr } from "../locale.js";
 
 export interface EditorHandle { jumpToLine(line: number, col: number): void }
 interface Props {
@@ -104,7 +105,7 @@ export const EditorPane = forwardRef<EditorHandle, Props>(function EditorPane(
     <section className="editor-pane panel" aria-labelledby="editor-heading">
       <header className="pane-heading editor-heading">
         <div>
-          <h2 id="editor-heading">Economy source <span className="pane-index">01</span></h2>
+          <h2 id="editor-heading">{tr("Economy source")} <span className="pane-index">01</span></h2>
           <span className="file-name">{fileName}</span>
         </div>
         <span className="language-label">.econ</span>
@@ -131,7 +132,7 @@ export const EditorPane = forwardRef<EditorHandle, Props>(function EditorPane(
         <textarea
           ref={text}
           className="source-editor"
-          aria-label="Economy source code"
+          aria-label={tr("Economy source code")}
           aria-describedby="editor-shortcuts"
           value={source}
           spellCheck={false}
@@ -146,8 +147,8 @@ export const EditorPane = forwardRef<EditorHandle, Props>(function EditorPane(
         </div>
       </div>
       <footer className="editor-footer">
-        <span className="mono">Ln {cursor.line}, Col {cursor.col} <span className="footer-divider"> / </span> {lines.length} lines</span>
-        <span id="editor-shortcuts">Tab: indent · Shift+Tab: leave · Ctrl/⌘+Enter: run</span>
+        <span className="mono">{tr("Ln")} {cursor.line}, {tr("Col")} {cursor.col} <span className="footer-divider"> / </span> {lines.length} {tr("lines")}</span>
+        <span id="editor-shortcuts">{tr("Tab: indent · Shift+Tab: leave · Ctrl/⌘+Enter: run")}</span>
       </footer>
     </section>
   );

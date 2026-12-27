@@ -1,0 +1,33 @@
+---
+title: Kumpulan contoh ekonomi
+description: Jalankan contoh ekonomi game yang dapat direproduksi, dari RPG Shop, progres Idle Tycoon, hingga sistem pity fiktif.
+---
+import Example from '../../../../components/Example.astro';
+
+Contoh-contoh ini dibaca langsung dari repository. Seed dan assertion adalah bagian dari masing-masing berkas. Ubah parameter atau rule, lalu jalankan ulang.
+
+## RPG Shop: deteksi kebangkrutan
+
+**Sengaja gagal.** Simulasikan 60 hari sebanyak 500 run. Penjualan, sewa, peningkatan toko dan biaya perbaikan acak dapat menghabiskan gold, meskipun rata-rata saldo akhir terlihat sehat.
+
+Tingkat kebangkrutan gold mencapai 49,2%, dibandingkan target maksimal 5%. Assertion lainnya lolos. Periksa timeline gold di Playground dan coba tuning pendapatan, biaya atau perbaikan.
+
+<Example file="rpg_shop" lang="id" />
+
+## Idle Tycoon: lindungi saldo cadangan
+
+**Contoh lolos.** Upgrade hanya terjadi jika toko dapat menyimpan cadangan 50 gold setelah membayar biaya. Dalam 500 run dengan seed tetap, kebangkrutan 0% dan rata-rata level toko 10.
+
+<Example file="idle_tycoon" lang="id" />
+
+## Gacha Pity: uji reward fiktif
+
+**Contoh lolos.** Menggunakan gems fiktif, peluang berbasis seed, dan penghitung pity. Tidak melibatkan pembelian uang nyata atau cash-out. Selama 90 hari, setiap run mendanai 90 pull dan memberikan minimal sembilan item langka. Rata-rata item langka: 12,438.
+
+<Example file="gacha_pity" lang="id" />
+
+## Jadikan contoh sebagai pengujian balance
+
+Saat mengubah model, pertahankan seed agar variasi akibat pengambilan angka acak yang tidak berkaitan berkurang. Ubah satu rule dan bandingkan metrik. Rilis saat ini belum mempunyai perintah diff A/B bawaan.
+
+[Buka Playground](/play/?lang=id) untuk menjalankan model sendiri, atau kembali ke [panduan bahasa](/id/docs/language/).

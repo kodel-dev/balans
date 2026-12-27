@@ -1,0 +1,34 @@
+---
+interface Props { lang?: 'en' | 'id'; englishHref?: string; indonesianHref?: string; }
+const path = Astro.url.pathname;
+const { lang = path.startsWith('/id/') ? 'id' : 'en', englishHref = path.startsWith('/id/') ? path.slice(3) || '/' : path, indonesianHref = path.startsWith('/id/') ? path : '/id' + path } = Astro.props;
+const id = lang === 'id';
+---
+<details class="balans-language" data-viewport-menu>
+  <summary aria-label={id ? 'Pilih bahasa' : 'Choose language'}>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+    <span>{id ? 'Indonesia' : 'English'}</span>
+    <svg class="language-chevron" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </summary>
+  <div class="language-options" data-menu-panel>
+    <a href={englishHref} hreflang="en" lang="en" aria-current={!id ? 'page' : undefined}><span>English</span>{!id && <span aria-hidden="true">✓</span>}</a>
+    <a href={indonesianHref} hreflang="id" lang="id" aria-current={id ? 'page' : undefined}><span>Bahasa Indonesia</span>{id && <span aria-hidden="true">✓</span>}</a>
+  </div>
+</details>
+<script>
+  import { initViewportMenus } from './ViewportMenu';
+  initViewportMenus();
+</script>
+<style>
+  .balans-language{position:relative;flex:none;color:var(--sl-color-gray-2,var(--sub,#aebdca));font-size:.86rem;font-weight:650;line-height:1.35}
+  .balans-language summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 11px;border:1px solid var(--sl-color-gray-5,var(--line,#35465a));border-radius:7px;cursor:pointer;white-space:nowrap;background:transparent}
+  .balans-language summary::-webkit-details-marker{display:none}
+  .balans-language summary:hover,.balans-language[open] summary{color:var(--sl-color-white,var(--text,#e6edf5));border-color:var(--sl-color-accent,var(--blue,#80c8fc))}
+  .balans-language summary:focus-visible,.language-options a:focus-visible{outline:2px solid var(--sl-color-accent,var(--blue,#80c8fc));outline-offset:3px}
+  .language-chevron{transition:transform .16s ease}
+  .balans-language[open] .language-chevron{transform:rotate(180deg)}
+  .language-options{position:fixed;inset:auto;z-index:200;min-width:190px;width:max-content;max-width:calc(100vw - 16px);margin:0;padding:5px;background:var(--sl-color-bg, #151c26);border:1px solid var(--sl-color-gray-5,var(--line,#35465a));border-radius:8px;box-shadow:0 12px 28px #0004;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
+  .language-options a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;text-decoration:none;padding:9px 10px;color:var(--sl-color-white,var(--text,#e6edf5));border-radius:5px;font-weight:550}
+  .language-options a:hover,.language-options a[aria-current=page]{background:var(--sl-color-accent-low,#24394d);color:var(--sl-color-accent-high,#b4e1ff)}
+  @media(prefers-reduced-motion:reduce){.language-chevron{transition:none}}
+</style>

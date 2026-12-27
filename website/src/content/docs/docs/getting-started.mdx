@@ -1,0 +1,50 @@
+---
+title: Getting started
+description: Install the Balans game economy CLI, run a deterministic simulation, and fail CI when balancing targets are missed.
+---
+import Example from '../../../components/Example.astro';
+
+Balans turns a game economy into a readable model with testable targets. Start in the browser, or run the same engine in your terminal. No server is needed for the Playground.
+
+## Try it in your browser
+
+The [Playground](/play/) opens the RPG Shop demo and runs it automatically. Its failed assertion is intentional: 49.2% of runs reach zero gold, even though the target is at most 5%.
+
+<Example file="rpg_shop" />
+
+## Install the CLI
+
+Requires Node.js 20 or later. The official public package is `@core-dev-group/balans`.
+
+```sh
+npm exec --package=@core-dev-group/balans -- balans --version
+npm exec --package=@core-dev-group/balans -- balans init economy.econ
+npm exec --package=@core-dev-group/balans -- balans check economy.econ
+npm exec --package=@core-dev-group/balans -- balans run economy.econ
+```
+
+To commit the package version in a game project, add Balans as a development dependency:
+
+```sh
+npm install -D @core-dev-group/balans
+npx balans run economy.econ
+```
+
+`init` writes a passing starter economy. `check` validates the source without running it. `run` executes the declared experiment and checks its assertions.
+
+## Add a balance gate to CI
+
+Commit your `.econ` model and its seeded assertions. After installing dependencies, run the CLI during a pull request:
+
+```yaml
+- run: npm ci
+- run: npx balans run economy.econ
+```
+
+Exit code 1 means a language error, runtime error, or failed assertion. A failed assertion still produces the full report. Use `--json` to save the deterministic report for later analysis.
+
+## Where to go next
+
+- [Language guide](/docs/language/) explains the building blocks.
+- [Simulation](/docs/simulation/) explains time, randomness, and metrics.
+- [CLI and API](/docs/cli-and-api/) lists flags, exit codes, and library usage.

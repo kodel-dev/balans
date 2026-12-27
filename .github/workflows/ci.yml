@@ -74,3 +74,24 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+  website:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          check-latest: true
+          cache: npm
+          cache-dependency-path: |
+            playground/package-lock.json
+            website/package-lock.json
+      - run: npm --prefix ../playground ci
+      - run: npm ci
+      - run: npm run build
+      - run: npm test

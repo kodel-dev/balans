@@ -1,5 +1,6 @@
 import type { SimulationReport } from "@balans/core";
 import { formatNumber } from "../chartMath.js";
+import { tr } from "../locale.js";
 
 interface Props {
   report: SimulationReport;
@@ -13,12 +14,12 @@ export function SummaryTable({ report, selected, onSelect }: Props) {
   return (
     <section className="summary-section" aria-labelledby="summary-title">
       <div className="section-caption">
-        <h3 id="summary-title">Terminal summary</h3>
-        <span>Across {report.config.runs.toLocaleString("en-US")} runs</span>
+        <h3 id="summary-title">{tr("Terminal summary")}</h3>
+        <span>{tr("Across")} {report.config.runs.toLocaleString("en-US")} {tr("runs")}</span>
       </div>
       <div className="resource-table-wrap">
         <table className="resource-table">
-          <thead><tr>{labels.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+          <thead><tr>{labels.map(label => <th key={label} scope="col">{tr(label)}</th>)}</tr></thead>
           <tbody>
             {Object.entries(report.resources).map(([name, summary]) => {
               const values = [summary.initial, summary.min, summary.p50, summary.avg, summary.p95, summary.max];
@@ -27,16 +28,16 @@ export function SummaryTable({ report, selected, onSelect }: Props) {
                   <th scope="row">
                     <button type="button" aria-pressed={selected === name} className="resource-name" onClick={event => { event.stopPropagation(); onSelect(name); }}>{name}</button>
                   </th>
-                  {values.map((value, index) => <td key={labels[index + 1]} data-label={labels[index + 1] ?? ""} title={String(value)}>{formatNumber(value)}</td>)}
-                  <td data-label="Bankrupt" className={summary.bankruptRate > 0 ? "bankrupt-value" : ""} title={String(summary.bankruptRate)}>{formatNumber(summary.bankruptRate * 100)}%</td>
+                  {values.map((value, index) => <td key={labels[index + 1]} data-label={tr(labels[index + 1] ?? "")} title={String(value)}>{formatNumber(value)}</td>)}
+                  <td data-label={tr("Bankrupt")} className={summary.bankruptRate > 0 ? "bankrupt-value" : ""} title={String(summary.bankruptRate)}>{formatNumber(summary.bankruptRate * 100)}%</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      {Object.keys(report.resources).length === 0 && <p className="empty-small">No resources in this economy.</p>}
-      <p className="table-note">Bankrupt measures runs that reached ≤ 0 at an end-of-step. For counters, zero can be normal.</p>
+      {Object.keys(report.resources).length === 0 && <p className="empty-small">{tr("No resources in this economy.")}</p>}
+      <p className="table-note">{tr("Bankrupt measures runs that reached ≤ 0 at an end-of-step. For counters, zero can be normal.")}</p>
     </section>
   );
 }

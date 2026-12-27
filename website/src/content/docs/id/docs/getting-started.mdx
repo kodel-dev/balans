@@ -1,0 +1,50 @@
+---
+title: Mulai menggunakan Balans
+description: Instal CLI Balans, jalankan simulasi ekonomi game deterministik, dan uji target keseimbangan di CI.
+---
+import Example from '../../../../components/Example.astro';
+
+Balans mengubah ekonomi game menjadi model yang mudah dibaca dan dapat diuji. Mulai dari browser atau jalankan mesin yang sama melalui terminal. Playground tidak membutuhkan server.
+
+## Coba di browser
+
+[Playground](/play/?lang=id) otomatis menjalankan demo RPG Shop. Assertion yang gagal memang disengaja: 49,2% run menyentuh saldo gold nol, padahal target maksimalnya 5%.
+
+<Example file="rpg_shop" lang="id" />
+
+## Instal CLI
+
+Butuh Node.js 20 atau yang lebih baru. Paket npm resmi adalah `@core-dev-group/balans`.
+
+```sh
+npm exec --package=@core-dev-group/balans -- balans --version
+npm exec --package=@core-dev-group/balans -- balans init economy.econ
+npm exec --package=@core-dev-group/balans -- balans check economy.econ
+npm exec --package=@core-dev-group/balans -- balans run economy.econ
+```
+
+Untuk mengunci versi paket di proyek game, instal sebagai dependensi pengembangan:
+
+```sh
+npm install -D @core-dev-group/balans
+npx balans run economy.econ
+```
+
+`init` membuat model awal yang lolos assertion. `check` memvalidasi sumber tanpa simulasi. `run` menjalankan eksperimen dan menguji assertion.
+
+## Tambahkan pengujian balance ke CI
+
+Commit model `.econ` beserta assertion dan seed. Setelah dependensi terinstal, jalankan CLI saat pull request:
+
+```yaml
+- run: npm ci
+- run: npx balans run economy.econ
+```
+
+Exit code 1 berarti ada kesalahan bahasa, runtime, atau assertion gagal. Kegagalan assertion tetap menghasilkan laporan lengkap. Gunakan `--json` untuk menyimpan laporan deterministik.
+
+## Langkah berikutnya
+
+- [Panduan bahasa](/id/docs/language/) menjelaskan dasar-dasarnya.
+- [Simulasi](/id/docs/simulation/) menjelaskan waktu, keacakan, dan metrik.
+- [CLI dan API](/id/docs/cli-and-api/) berisi flag, exit code dan penggunaan library.
