@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://balans-navy.vercel.app/">
+  <a href="https://balans-lang.vercel.app/">
     <img src="playground/public/balans-logo.png" width="340" alt="Balans" />
   </a>
 </p>
 
 # Balans
 
-**[Try the live playground](https://balans-navy.vercel.app/)** · [Language specification](SPEC.md) · [v0.1.0 release](https://github.com/kodel-dev/balans/releases/tag/v0.1.0)
+**[Try the live playground](https://balans-lang.vercel.app/)** · [Language specification](SPEC.md) · [v0.1.0 release](https://github.com/kodel-dev/balans/releases/tag/v0.1.0)
 
 Write game economies as readable rules, then simulate them with a fixed seed and test their balance.
 
@@ -153,7 +153,7 @@ Lower-level functions: `tokenize`, `parse`, `validate`, `simulate`, `createPrng`
 
 ## Web Playground
 
-[Open Balans in your browser](https://balans-navy.vercel.app/). The live playground runs the same deterministic core in a browser Web Worker; no install or backend account is needed.
+[Open Balans in your browser](https://balans-lang.vercel.app/). The live playground runs the same deterministic core in a browser Web Worker; no install or backend account is needed.
 
 ### Run locally
 
