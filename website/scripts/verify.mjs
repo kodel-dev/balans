@@ -32,7 +32,7 @@ checks++;
 const sitemapFiles = (await readdir(output)).filter(name => /^sitemap-\d+\.xml$/.test(name));
 assert.ok(sitemapFiles.length > 0);
 const sitemap = (await Promise.all(sitemapFiles.map(name => readFile(new URL(name, output), 'utf8')))).join('');
-for (const path of paths) assert.ok(sitemap.includes('https://balans-lang.vercel.app/' + path), 'Not in sitemap: ' + path);
+for (const path of paths) assert.ok(sitemap.includes('https://balans.my.id/' + path), 'Not in sitemap: ' + path);
 checks++;
 const seo = ['robots.txt', 'sitemap-index.xml', 'og-balans.png', 'balans-logo.png', 'balans-mark.png', 'pagefind/pagefind.js', 'play/balans-logo.png'];
 for (const name of seo) assert.ok((await stat(new URL(name, output))).size > 0, name);
@@ -48,7 +48,7 @@ for (const route of idRoutes) {
   assert.match(html, /<html[^>]*lang="id"/);
   assert.match(html, /rel="canonical"/);
   assert.match(html, /og:image/);
-  assert.ok(sitemap.includes('https://balans-lang.vercel.app/' + route));
+  assert.ok(sitemap.includes('https://balans.my.id/' + route));
   checks++;
 }
 const indo = await readFile(new URL('id/docs/examples/index.html', output), 'utf8');
@@ -59,7 +59,7 @@ for (const name of ['rpg_shop', 'idle_tycoon', 'gacha_pity']) {
 }
 const localizedPlay = await readFile(new URL('id/play/index.html', output), 'utf8');
 assert.ok(localizedPlay.includes('/play/?lang=id') && localizedPlay.includes('location.hash'));
-assert.ok(!sitemap.includes('https://balans-lang.vercel.app/id/play/'));
+assert.ok(!sitemap.includes('https://balans.my.id/id/play/'));
 checks += 2;
 console.log('PASS:', checks, 'total static checks including Indonesian routes');
 
@@ -79,7 +79,7 @@ for (const [attribute, key, content] of [
   ['property', 'og:image:alt', 'Balans game economy playground'],
   ['name', 'twitter:title', 'Balans Playground'],
   ['name', 'twitter:description', 'Run deterministic game economy models in your browser.'],
-  ['name', 'twitter:image', 'https://balans-lang.vercel.app/og-balans.png'],
+  ['name', 'twitter:image', 'https://balans.my.id/og-balans.png'],
 ]) expectMeta(play, attribute, key, content);
 
 for (const [route, opposite, alt] of [
@@ -104,7 +104,7 @@ for (const route of [...paths.filter(path => path.startsWith('docs/')), ...idRou
   checks++;
 }
 
-const site = 'https://balans-lang.vercel.app/';
+const site = 'https://balans.my.id/';
 const expectedUrls = [...paths, ...idRoutes].map(path => site + path).sort();
 const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]);
 const locations = entries.map(entry => entry.match(/<loc>(.*?)<\/loc>/)?.[1]);

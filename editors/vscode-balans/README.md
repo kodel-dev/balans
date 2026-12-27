@@ -13,7 +13,7 @@ Install the local `.vsix` via Extensions → Install from VSIX, then open a `.ec
 
 Runs and diagnostics are local; no network requests, telemetry, credentials or external CLI installation are required. `balans.simulation.maxWorkBudget` defaults to 10,000,000 run-steps. The root npm package stays independent.
 
-See the [Balans repository](https://github.com/kodel-dev/balans), [language spec](https://github.com/kodel-dev/balans/blob/main/SPEC.md), and [Playground](https://balans-lang.vercel.app/play/).
+See the [Balans repository](https://github.com/kodel-dev/balans), [language spec](https://github.com/kodel-dev/balans/blob/main/SPEC.md), and [Playground](https://balans.my.id/play/).
 
 ## Development
 

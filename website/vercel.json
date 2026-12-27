@@ -1,3 +1,16 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "balans-lang.vercel.app"
+        }
+      ],
+      "destination": "https://balans.my.id/:path*",
+      "permanent": true
+    }
+  ]
 }

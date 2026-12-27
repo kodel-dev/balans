@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 
-const site = 'https://balans-lang.vercel.app';
+const site = 'https://balans.my.id';
 const socialImage = site + '/og-balans.png';
 
 export default defineConfig({

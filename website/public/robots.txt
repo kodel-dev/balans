@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://balans-lang.vercel.app/sitemap-index.xml
+Sitemap: https://balans.my.id/sitemap-index.xml
