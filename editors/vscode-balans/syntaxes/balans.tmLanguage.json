@@ -1,0 +1,146 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Balans",
+  "scopeName": "source.balans",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#assertMetric"
+    },
+    {
+      "include": "#function"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#units"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#identifier"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.balans",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "^\\s*(resource|param|faucet|sink|rule)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.balans"
+            },
+            "2": {
+              "name": "entity.name.variable.balans"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(simulate|assert)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.balans"
+            }
+          }
+        }
+      ]
+    },
+    "assertMetric": {
+      "patterns": [
+        {
+          "name": "support.constant.metric.balans",
+          "match": "(?<=\\.)\\b(?:min|max|avg|p50|p95|bankrupt_rate)\\b"
+        }
+      ]
+    },
+    "function": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.balans",
+          "match": "\\b(?:rand|chance|min|max|floor|ceil)\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "name": "keyword.declaration.balans",
+          "match": "\\b(?:resource|param|faucet|sink|rule|simulate|assert)\\b"
+        },
+        {
+          "name": "keyword.control.balans",
+          "match": "\\b(?:min|max|every|when|runs|seed|and|or|not)\\b"
+        }
+      ]
+    },
+    "units": {
+      "patterns": [
+        {
+          "name": "support.constant.unit.balans",
+          "match": "\\b(?:ticks?|hours?|days?|weeks?)\\b"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.balans",
+          "match": "(?<![A-Za-z0-9_])\\d+(?:\\.\\d+)?(?![A-Za-z0-9_])"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.balans",
+          "match": "\\+=|-=|\\*=|/=|==|!=|<=|>=|[+*/=<>-]"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.section.group.begin.balans",
+          "match": "\\("
+        },
+        {
+          "name": "punctuation.section.group.end.balans",
+          "match": "\\)"
+        },
+        {
+          "name": "punctuation.separator.balans",
+          "match": "[:,.]"
+        }
+      ]
+    },
+    "identifier": {
+      "patterns": [
+        {
+          "name": "variable.other.balans",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "comments": {
+    "lineComment": "#"
+  },
+  "brackets": [
+    [
+      "(",
+      ")"
+    ]
+  ],
+  "autoClosingPairs": [
+    {
+      "open": "(",
+      "close": ")",
+      "notIn": [
+        "comment"
+      ]
+    }
+  ],
+  "surroundingPairs": [
+    [
+      "(",
+      ")"
+    ]
+  ],
+  "onEnterRules": [
+    {
+      "beforeText": "^\\s*rule\\b[^#]*:\\s*(?:#.*)?$",
+      "action": {
+        "indent": "indent"
+      }
+    }
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*rule\\b[^#]*:\\s*(?:#.*)?$",
+    "decreaseIndentPattern": "^\\s*(?:resource|param|faucet|sink|rule|simulate|assert)\\b"
+  }
+}

@@ -127,3 +127,31 @@
 !/website/src/components/ViewportMenu.ts
 
 !/website/README.md
+
+# Balans VS Code extension (isolated).
+!/editors/
+!/editors/vscode-balans/
+!/editors/vscode-balans/package.json
+!/editors/vscode-balans/package-lock.json
+!/editors/vscode-balans/.vscodeignore
+!/editors/vscode-balans/LICENSE
+!/editors/vscode-balans/README.md
+!/editors/vscode-balans/CHANGELOG.md
+!/editors/vscode-balans/language-configuration.json
+!/editors/vscode-balans/images/
+!/editors/vscode-balans/images/balans-mark.png
+!/editors/vscode-balans/syntaxes/
+!/editors/vscode-balans/syntaxes/balans.tmLanguage.json
+!/editors/vscode-balans/snippets/
+!/editors/vscode-balans/snippets/balans.json
+!/editors/vscode-balans/src/
+!/editors/vscode-balans/src/extension.mjs
+!/editors/vscode-balans/src/presentation.cjs
+!/editors/vscode-balans/src/sim-worker.mjs
+!/editors/vscode-balans/src/worker-client.cjs
+!/editors/vscode-balans/scripts/
+!/editors/vscode-balans/scripts/build.cjs
+!/editors/vscode-balans/scripts/test-host.cjs
+!/editors/vscode-balans/tests/
+!/editors/vscode-balans/tests/unit.test.cjs
+!/editors/vscode-balans/tests/host.cjs

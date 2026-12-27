@@ -1,0 +1,157 @@
+{
+  "name": "balans-language",
+  "displayName": "Balans",
+  "description": "Language support for Balans (.econ): syntax highlighting, diagnostics, snippets, and local deterministic simulation.",
+  "version": "0.1.0",
+  "publisher": "core-dev-group",
+  "license": "MIT",
+  "icon": "images/balans-mark.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "balans",
+    "econ",
+    "game economy",
+    "monte carlo"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kodel-dev/balans.git",
+    "directory": "editors/vscode-balans"
+  },
+  "homepage": "https://github.com/kodel-dev/balans/tree/main/editors/vscode-balans",
+  "bugs": {
+    "url": "https://github.com/kodel-dev/balans/issues"
+  },
+  "main": "./dist/extension.cjs",
+  "activationEvents": [
+    "onLanguage:balans",
+    "onCommand:balans.run",
+    "onCommand:balans.check",
+    "onCommand:balans.cancel"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "balans",
+        "aliases": [
+          "Balans",
+          "balans"
+        ],
+        "extensions": [
+          ".econ"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/balans-mark.png",
+          "dark": "./images/balans-mark.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "balans",
+        "scopeName": "source.balans",
+        "path": "./syntaxes/balans.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "balans",
+        "path": "./snippets/balans.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "balans.check",
+        "title": "Check Active File",
+        "category": "Balans"
+      },
+      {
+        "command": "balans.run",
+        "title": "Run Simulation on Active File",
+        "category": "Balans",
+        "icon": "$(play)"
+      },
+      {
+        "command": "balans.cancel",
+        "title": "Cancel Simulation",
+        "category": "Balans"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "balans.run",
+          "when": "editorLangId == balans",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "balans.cancel",
+          "when": "balans.running"
+        }
+      ]
+    },
+    "configurationDefaults": {
+      "[balans]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4,
+        "editor.detectIndentation": false
+      }
+    },
+    "configuration": {
+      "title": "Balans",
+      "properties": {
+        "balans.diagnostics.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Validate .econ documents while editing."
+        },
+        "balans.simulation.maxWorkBudget": {
+          "type": "integer",
+          "default": 10000000,
+          "minimum": 1,
+          "maximum": 10000000,
+          "description": "Maximum run-step work for a local simulation. Runs can also be cancelled."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "balans.run",
+        "key": "ctrl+alt+enter",
+        "mac": "cmd+alt+enter",
+        "when": "editorTextFocus && editorLangId == balans"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "npm run build && node --test tests/unit.test.cjs",
+    "test:host": "node scripts/test-host.cjs",
+    "package": "npm run build && vsce package --no-dependencies --out balans-language-0.1.0.vsix",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@core-dev-group/balans": "0.1.2",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "vscode-textmate": "9.4.1",
+    "vscode-oniguruma": "2.0.1"
+  }
+}

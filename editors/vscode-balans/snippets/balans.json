@@ -1,0 +1,41 @@
+{
+  "Resource": {
+    "prefix": "res",
+    "body": "resource ${1:gold} = ${2:100} min ${3:0}",
+    "description": "Declare an economy resource"
+  },
+  "Parameter": {
+    "prefix": "param",
+    "body": "param ${1:income} = ${2:35}",
+    "description": "Declare a numeric parameter"
+  },
+  "Faucet": {
+    "prefix": "faucet",
+    "body": "faucet ${1:daily_sales}: +(${2:35}) ${3:gold} every ${4:1} ${5|day,hour,tick,week|}",
+    "description": "Add a scheduled resource faucet"
+  },
+  "Sink": {
+    "prefix": "sink",
+    "body": "sink ${1:daily_rent}: -(${2:25}) ${3:gold} every ${4:1} ${5|day,hour,tick,week|}",
+    "description": "Add a scheduled resource sink"
+  },
+  "Rule": {
+    "prefix": "rule",
+    "body": [
+      "rule ${1:upgrade} when ${2:gold >= 100}:",
+      "    ${3:gold} -= ${4:100}",
+      "    $0"
+    ],
+    "description": "Create an indented conditional rule"
+  },
+  "Simulate": {
+    "prefix": "sim",
+    "body": "simulate ${1:60} ${2|days,hours,ticks,weeks|} runs ${3:500} seed ${4:42}",
+    "description": "Run repeatable Monte Carlo simulations"
+  },
+  "Assert": {
+    "prefix": "assert",
+    "body": "assert ${1:gold}.${2|bankrupt_rate,min,max,avg,p50,p95|} ${3|<=,>=,==,!=,<,>|} ${4:0.05}",
+    "description": "Add a statistical assertion"
+  }
+}

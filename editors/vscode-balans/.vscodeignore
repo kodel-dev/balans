@@ -1,0 +1,15 @@
+**
+!package.json
+!README.md
+!LICENSE
+!CHANGELOG.md
+!language-configuration.json
+!syntaxes/
+!syntaxes/balans.tmLanguage.json
+!snippets/
+!snippets/balans.json
+!images/
+!images/balans-mark.png
+!dist/
+!dist/extension.cjs
+!dist/sim-worker.cjs
